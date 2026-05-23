@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Walkie Talkie Web</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container" id="landingPage">
+        <h1>📻 Walkie Talkie</h1>
+        <div class="card">
+            <button id="createBtn" class="btn primary">✨ Buat Kode Akses Baru</button>
+            <div class="or">atau</div>
+            <input type="text" id="joinCodeInput" placeholder="Masukkan Kode 6 Digit" maxlength="6" autocomplete="off">
+            <button id="joinBtn" class="btn secondary">🔑 Masuk dengan Kode</button>
+        </div>
+    </div>
+
+    <div class="container" id="roomPage" style="display: none;">
+        <div class="room-header">
+            <div>Kode Ruang: <strong id="roomCodeDisplay"></strong></div>
+            <button id="copyCodeBtn" class="small-btn">📋 Salin</button>
+            <button id="leaveBtn" class="small-btn danger">🚪 Keluar</button>
+        </div>
+        <div class="status-card">
+            <div id="connectionStatus">🟢 Terhubung</div>
+            <div id="talkingIndicator" class="indicator">🔇 Tidak ada yang bicara</div>
+        </div>
+        <div class="ptt-area">
+            <button id="pttButton" class="ptt-btn">🔴 TEKAN & TAHAN UNTUK BICARA</button>
+            <div class="instruction">* Lepaskan untuk mendengar</div>
+        </div>
+        <div class="participants">
+            <h3>Peserta online:</h3>
+            <ul id="participantsList"></ul>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
